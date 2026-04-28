@@ -6,20 +6,14 @@ import * as mm from 'music-metadata';
 import sharp from 'sharp';
 import cors from 'cors'
 const app = express();
-const corsOptions = {
-  origin: 'http://localhost:5173',
-  methods: ['GET', 'POST', 'OPTIONS'],
-  credentials: true,
-};
-app.use(cors(corsOptions));
+app.use(cors());
 
-const port=5200;
+const port=5201;
 app.get('/allData/:folder',async (req,res)=>{
   const add=String(req.params.folder);
   const data=await fsp.readdir(path.join('E:','paatufiy','database',add));
   let resdata=[];
   let nameend,songstart,songend,index=1;
- // console.log(data[0])
   for(const e of data){
     const filepath=path.join('E:','paatufiy','database',add,e);
     const metadata=await mm.parseFile(filepath);

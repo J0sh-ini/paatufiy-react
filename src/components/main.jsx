@@ -62,7 +62,7 @@ function Main({setName})
                             </div>
                         </div>
                         
-                        <SongBox currentSong={currentSong} setCurrentSong={setCurrentSong} data={data} set={set}/>
+                        <SongBox  currentSong={currentSong} setCurrentSong={setCurrentSong} data={data} set={set}/>
                     </div>
         
        }

@@ -8,26 +8,13 @@ body{
     background-color: rgb(0, 0, 0);
     color:rgb(185, 193, 194)
 }
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
 @theme{
     --color-bulu: #35ccbd;
     --color-darkbulu: #2a687d;
-    --animate-border-rotate: border-rotate 2s linear ;
-    @keyframes border-rotate{
-        from{ --angle :0deg;}
-        to{ --angle :360deg;}
-    }
+    
 }
 @utility pill{
     @apply rounded-full bg-bulu p-6 h-20 w-50 text-black text-2xl shadow-2xl font-extrabold flex items-center justify-center hover:w-53 hover:h-24 hover:bg-darkbulu transition-all duration-450 ;
-} 
-@utility moving-border{
-    background-image: conic-gradient(from var(--angle), transparent 70%,red,blue,cyan);
-    padding:2px;
 } 
 
 :root {
