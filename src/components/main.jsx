@@ -3,9 +3,14 @@ import SongBox from "./songbox";
 import SongColumn from "./songcolumn";
 import { Link } from "react-router";
 import {Audio} from 'react-loader-spinner'
-function Main({setName})
+function Main({setName,setSetName,sets})
 {
     const set=setName;
+    let setIndex=0;
+    sets.forEach((element,index) => {
+        if(element===set)
+            setIndex=index;
+    });
     const songjson=JSON.parse(localStorage.getItem('song')) ;
     
    // console.log(songjson)
@@ -17,8 +22,8 @@ function Main({setName})
 
         try{
             setIsLoading(true)
-            console.log('fetching')
-            const response=await fetch(`http://localhost:5200/allData/${set}`);
+            // console.log('fetching')
+            const response=await fetch(`http://localhost:5201/allData/${set}`);
           // console.log(response)
             const data1=await response.json();
           //  console.log(data1)
@@ -31,7 +36,7 @@ function Main({setName})
             console.log(e)
         }
         finally{
-            console.log('fin ')
+            // console.log('fin ')
             setIsLoading(false)
         }
     }
@@ -48,9 +53,30 @@ function Main({setName})
        { !isLoading &&
                      <div className="flex ">
                         <div className="">
-                            <Link to="/" className="bg-bulu text-black text-shadow-2xs font-extrabold text-2xl p-4 rounded-tr-full rounded-bl-full hover:rounded-tr-none hover:rounded-bl-none hover:rounded-br-full hover:rounded-tl-full transition-all duration-150 ease ">Paatufiy </Link>
+                            <Link to="/" className="bg-bulu cursor-pointer text-black text-shadow-2xs font-extrabold text-2xl p-4 rounded-tr-full rounded-bl-full hover:rounded-tr-none hover:rounded-bl-none hover:rounded-br-full hover:rounded-tl-full transition-all duration-150 ease ">Paatufiy </Link>
                             <div className="flex text-3xl font-bold justify-center ">
+                                <div onClick={()=>{
+                                    if(setIndex!==0)
+                                        setSetName(sets[setIndex-1]);
+                                    else
+                                        setSetName(sets[sets.length-1]);
+                                }}  className="flex cursor-pointer justify-center items-center border-2 size-8 rounded-full  mr-2" 
+                                >
+                                {'<'}
+                                </div>
+                            <div >
                                 {set.toUpperCase()}
+                            </div>
+                            <div onClick={()=>{
+                                    if(setIndex+1===sets.length)
+                                        setSetName(sets[0]);
+                                    else
+                                        setSetName(sets[setIndex+1]);
+                                }} 
+                                className="flex cursor-pointer justify-center items-center border-2 size-8 rounded-full  ml-2"  
+                                >
+                             {'>'}
+                            </div>
                             </div>
                             <div className="">
                                 {

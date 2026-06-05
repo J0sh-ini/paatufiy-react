@@ -7,7 +7,7 @@ function SongColumn({song,setCurrentSong})
     return( <>
     
        
-    <div className="relative md:grid md:grid-cols-2 flex justify-space-between hover:border-bulu hover:border-2 hover:translate-x-4 transtion-all duration-100 ">
+    <div className="relative md:grid md:grid-cols-2 flex justify-space-between hover:border-bulu hover:border-2 hover:translate-x-4 transtion-all duration-100 " id={`song${song.index}`} >
         <div className="flex h-23 space-y-4">
     <div className='p-4'>
         {song?.index}
@@ -29,7 +29,7 @@ function SongColumn({song,setCurrentSong})
 <button onClick={()=>{
     setCurrentSong(song)
 }}  className="relative">
-        <img src={playbtn} className="relative rounded-full h-11 w-11 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out" alt="play"
+        <img src={playbtn} className="relative cursor-pointer rounded-full h-11 w-11 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out" alt="play"
         /></button>
     </div>
         </div>

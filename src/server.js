@@ -17,24 +17,50 @@ app.get('/allData/:folder',async (req,res)=>{
   for(const e of data){
     const filepath=path.join('E:','paatufiy','database',add,e);
     const metadata=await mm.parseFile(filepath);
+    
     const picture=metadata.common.picture?.[0];
     const buffer= picture?await sharp(picture.data)
     .resize(200, 200, { fit: 'cover' }) 
     .jpeg({ quality: 60 })              
     .toBuffer():'null';
-    nameend=e.indexOf('-')-1;
     songstart=nameend+2;
     songend=e.indexOf('.mp3');
+    // console.log(metadata.common.artist)
     resdata.push({
       index:index,
-      artist:e.substring(0,nameend),
-      songname:e.substring(songstart,songend),
+      artist:String(metadata.common.artists) || String(metadata.common.artist) || 'noName in file',
+      songname:metadata.common.title || e.substring(songstart,songend),
+      fileName:e,
       image:picture?`data:${picture.format};base64,${buffer.toString('base64')}`:''
     });
     index++;
     
   }
   res.send(resdata);
+});
+app.get('/image/:set/:filename',async(req,res)=>{
+   const set = decodeURIComponent(String(req.params.set));
+  const fname = decodeURIComponent(String(req.params.filename));
+  const filepath=path.join('E:','paatufiy','database',set,fname);
+  // console.log('recieved req',filepath)
+  if(!fs.existsSync(filepath.normalize('NFC')))
+     {
+    
+      res.status(404).send('file not found');
+     }
+    else{
+          const metadata=await mm.parseFile(filepath);
+          const picture=metadata.common.picture?.[0];
+
+//  const stat=fs.statSync(filepath);
+  res.set(
+    'Content-Type',picture.format
+  );
+  res.send(picture.data);
+  // const readStream=fs.createReadStream(filepath);
+  // // console.log('sending data')
+  // readStream.pipe(res);
+    }
 });
 app.get('/song/:set/:filename',(req,res)=>{
   const set = decodeURIComponent(String(req.params.set));

@@ -5,10 +5,9 @@ import pausebtn from '../assets/pauseButton.png'
 import nextbtn from '../assets/next.png'
 import ElectricBorder from './ElectricBorder';
 function SongBox({currentSong,set={},setCurrentSong={},data=[]}){
-    // console.log(currentSong)
-const song =currentSong;
-const songname=`${song?.artist} -${song?.songname}.mp3`
-const audioUrl=`http://localhost:5200/song/${set}/${songname}`;
+    const audioUrl=`http://localhost:5201/song/${set}/${currentSong.fileName}`;
+    const imageUrl=`http://localhost:5201/image/${set}/${currentSong.fileName}`;
+    //  console.log(imageUrl)
 const [currentTime,setCurrentTime]=useState(0);
 const [Duration,setDuration]=useState(0);
 const audioElement=useRef(null);
@@ -17,7 +16,7 @@ const [playedPercent,setPlayedPercent]=useState(0);
 const [playPauseImg,setplayPauseImg]=useState(pausebtn)
 useTitleChange(currentSong?.songname);
 const onEnd=useCallback(()=>{
-       if(currentSong?.index+1!==data.length)
+       if(currentSong?.index!==data.length)
         setCurrentSong(data[currentSong?.index])
         else
             setCurrentSong(data[0])
@@ -139,28 +138,29 @@ useEffect(()=>{
             
             >
             <div className='flex md:flex-col space-x-2  md:max-w-90 md:h-screen items-center justify-center md:justify-none md:items-stretch bg-black'>
-        
-                <div className="hidden md:block text-4xl font-extrabold">Now Playing</div>
-                <img src={currentSong?.image} alt="album art" className="h-30 w-30 rounded-full md:h-auto md:w-auto md:rounded-none"/>
+                <a href={`#song${currentSong.index}`}>
+                    <div className="hidden md:block cursor-pointer text-4xl font-extrabold">Now Playing</div>
+                </a>
+                <img src={imageUrl} alt="album art" className="h-30 w-30 rounded-full md:h-auto md:w-auto md:rounded-none"/>
                 <div className='flex flex-col space-y-2'>
 
                     <div className="text-2xl overflow-hidden">{currentSong?.songname}</div>
                     <div className="hidden md:block text-md ">{currentSong?.artist}</div>
                     <div className="flex space-x-1">
                         <span>{formatTime(currentTime)}</span>
-                        <div className="relative h-1.5 w-full rounded-b-sm bg-transparent z-2">
-                            <div className="bg-bulu z-4 top-2 left-0 h-full absolute rounded-sm transition-all duration-200 ease" style={{width:playedPercent+'%'}}>
+                        <div className="relative h-1.5 w-full rounded-b-sm bg-transparent z-2 cursor-pointer">
+                            <div className="bg-bulu z-4 top-2 left-0 h-full absolute rounded-sm transition-all duration-200 ease cursor-pointer" style={{width:playedPercent+'%'}}>
         
                             </div>
-                            <div className="bg-darkbulu z-3 top-2 left-0 h-full absolute rounded-sm transition-all duration-200 ease" style={{width:buffered+'%'}}>
+                            <div className=" cursor-pointer" style={{width:buffered+'%'}}>
 
                             </div>
                             <input type="range" step="0.1"
                             min={0} max={Duration}
                             value={currentTime}
                             onInput={(e)=>onSeek(e)}
-                            // (input)="onSeek($event)" 
-                                className='bg-none h-full w-full  appearance-none absolute z-10 m-0 top-2'/> 
+                            className='bg-none cursor-pointer h-full w-full  appearance-none absolute z-10 m-0 top-2'
+                            /> 
                         </div>
                         <span>{formatTime(Duration)}</span>
                     </div>
@@ -180,25 +180,25 @@ useEffect(()=>{
                         <div className="flex justify-center items-center relative group w-14 h-14">
                             <div className='absolute left-3 rounded-full bg-bulu w-14 h-14 opacity-0 group-hover:opacity-85 group-hover:blur-md transition-all duration-800 ease'></div>
                             <button  id="prevBtn" onClick={prevSong} className="rounded-full relative">
-                                <img src={nextbtn} alt="prev" className="relative rounded-full w-11 ml-5 rotate-180 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out  "/>
+                                <img src={nextbtn} alt="prev" className="relative cursor-pointer rounded-full w-11 ml-5 rotate-180 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out  "/>
                             </button>
                         </div>
                         <div className="flex justify-center items-center relative group w-14 h-14">
                                 <div className='absolute left-0 rounded-full bg-bulu w-14 h-14 opacity-0 group-hover:opacity-85 group-hover:blur-md transition-all duration-800 ease'></div>
                                 <button id="playBtn"  onClick={togglePlay}>
-                                    <img src={playPauseImg} className="relative rounded-full  w-11 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out" alt="play"/>
+                                    <img src={playPauseImg} className="relative cursor-pointer rounded-full  w-11 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out" alt="play"/>
                                 </button>
                         </div>
                         <div className="flex justify-center items-center relative group w-14 h-14">
                             <div className='absolute -left-1.5 rounded-full bg-bulu w-14 h-14 opacity-0 group-hover:opacity-85 group-hover:blur-md transition-all duration-800 ease'></div>
                             <button id="nextBtn" onClick={onEnd} >
-                                <img src={nextbtn} alt="next" className="relative rounded-full w-11 mr-5 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out"/>
+                                <img src={nextbtn} alt="next" className="relative cursor-pointer rounded-full w-11 mr-5 hover:w-13 hover:h-13 transition-all duration-300 ease-in-out"/>
                             </button>
                         </div>    
                     </div> 
                 </div>
                 <div className="flex justify-center items-center">
-                    <button className='md:pill hidden md:block mb-2' onClick={randomize}>Randomizer</button>
+                    <button className='md:pill cursor-pointer hidden md:block mb-2' onClick={randomize}>Randomizer</button>
                 </div>
             </div>
     </ElectricBorder>
