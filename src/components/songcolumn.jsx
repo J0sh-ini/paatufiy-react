@@ -1,6 +1,7 @@
 import playbtn from '../assets/playButton.png';
 function SongColumn({song,setCurrentSong})
 {
+    const imageUrl=`http://localhost:5201/image/${song.filename}`;
     
     
     
@@ -12,7 +13,8 @@ function SongColumn({song,setCurrentSong})
     <div className='p-4'>
         {song?.index}
     </div>
-    <img src={song?.image} className="rounded-full hover:rounded-3xl transition-all duration-400 ease-in-out" alt="album art"/>
+    <img src={imageUrl} className="rounded-full hover:rounded-3xl transition-all duration-400 ease-in-out" alt="album art"
+    loading='lazy'/>
     <div className="flex flex-col space-y-1.5 pl-4" >
         <div className="font-bold text-lg overflow-hidden">
             {song?.songname}

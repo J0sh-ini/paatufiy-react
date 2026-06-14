@@ -11,11 +11,17 @@ body{
 @theme{
     --color-bulu: #35ccbd;
     --color-darkbulu: #2a687d;
+
     
+}
+html {
+  scroll-behavior: smooth;
 }
 @utility pill{
     @apply rounded-full bg-bulu p-6 h-20 w-50 text-black text-2xl shadow-2xl font-extrabold flex items-center justify-center hover:w-53 hover:h-24 hover:bg-darkbulu transition-all duration-450 ;
 } 
+
+
 
 :root {
     --background: oklch(1 0 0);

@@ -2,47 +2,48 @@ import express from 'express';
 import {promises as fsp} from 'fs';
 import fs from 'fs';
 import path from 'path';
+import pg from 'pg';
 import * as mm from 'music-metadata';
-import sharp from 'sharp';
 import cors from 'cors'
 const app = express();
 app.use(cors());
+ app.use(express.json());
+const {Client} =pg;
+const dbconfig={
+  user:'postgres',
+  host:'localhost',
+  database:'PaatufiyDB',
+  password:'amaliksk',
+  port:5432
+};
+let allData=[];
 
-const port=5201;
-app.get('/allData/:folder',async (req,res)=>{
-  const add=String(req.params.folder);
-  const data=await fsp.readdir(path.join('E:','paatufiy','database',add));
-  let resdata=[];
-  let nameend,songstart,songend,index=1;
-  for(const e of data){
-    const filepath=path.join('E:','paatufiy','database',add,e);
-    const metadata=await mm.parseFile(filepath);
-    
-    const picture=metadata.common.picture?.[0];
-    const buffer= picture?await sharp(picture.data)
-    .resize(200, 200, { fit: 'cover' }) 
-    .jpeg({ quality: 60 })              
-    .toBuffer():'null';
-    songstart=nameend+2;
-    songend=e.indexOf('.mp3');
-    // console.log(metadata.common.artist)
-    resdata.push({
-      index:index,
-      artist:String(metadata.common.artists) || String(metadata.common.artist) || 'noName in file',
-      songname:metadata.common.title || e.substring(songstart,songend),
-      fileName:e,
-      image:picture?`data:${picture.format};base64,${buffer.toString('base64')}`:''
-    });
-    index++;
-    
+async function fetchMetaData()
+{
+  const client=new Client(dbconfig);
+  try{
+    await client.connect();
+    const query='select * from metadata';
+    const res=await client.query(query);
+    console.log("Received ",res.rowCount," rows");
+    return res.rows;
+
   }
-  res.send(resdata);
+  catch(e)
+  {
+    console.log("db error",e);
+  }
+  return [];
+}
+const port=5201;
+app.get('/allData',async (req,res)=>{
+  res.send(allData);
 });
-app.get('/image/:set/:filename',async(req,res)=>{
-   const set = decodeURIComponent(String(req.params.set));
+
+
+app.get('/image/:filename',async(req,res)=>{
   const fname = decodeURIComponent(String(req.params.filename));
-  const filepath=path.join('E:','paatufiy','database',set,fname);
-  // console.log('recieved req',filepath)
+  const filepath=path.join('E:','paatufiy','database',fname);
   if(!fs.existsSync(filepath.normalize('NFC')))
      {
     
@@ -51,46 +52,42 @@ app.get('/image/:set/:filename',async(req,res)=>{
     else{
           const metadata=await mm.parseFile(filepath);
           const picture=metadata.common.picture?.[0];
-
-//  const stat=fs.statSync(filepath);
   res.set(
     'Content-Type',picture.format
   );
   res.send(picture.data);
-  // const readStream=fs.createReadStream(filepath);
-  // // console.log('sending data')
-  // readStream.pipe(res);
     }
 });
-app.get('/song/:set/:filename',(req,res)=>{
-  const set = decodeURIComponent(String(req.params.set));
+
+app.get('/song/:filename',async (req,res)=>{
   const fname = decodeURIComponent(String(req.params.filename));
-  const filepath=path.join('E:','paatufiy','database',set,fname);
-  // console.log('recieved req',filepath)
-  if(!fs.existsSync(filepath.normalize('NFC')))
-     {
-    
-      res.status(404).send('file not found');
-     }
-    else{
- const stat=fs.statSync(filepath);
-  res.writeHead(200,{
-    'Content-Type':'audio/mpeg',
-    'Content-Length':stat.size,
-    'Accept-Ranges': 'bytes'
-  });
+  const filepath=path.join('E:','paatufiy','database',fname);
+
+  try{
+    await fsp.access(filepath);
+    const stat=await fsp.stat(filepath);
+    res.writeHead(200,{
+      'Content-Type':'audio/mpeg',
+      'Content-Length':stat.size,
+      'Accept-Ranges': 'bytes'
+    });
+  }
+  catch{
+    return res.status(404).send('file not found');
+  }
   const readStream=fs.createReadStream(filepath);
-  // console.log('sending data')
   readStream.pipe(res);
     }
  
-});
-  app.listen(port, (error) => {
-    if (error) {
-      throw error;
-    }
+);
 
-    console.log(`Node Express server listening on http://localhost:${port}`);
-  });
+app.listen(port, async (error) => {
+  if (error) {
+    throw error;
+  }
+
+  console.log(`Node Express server listening on http://localhost:${port}`);
+  allData = await fetchMetaData();
+});
 
 

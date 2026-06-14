@@ -4,10 +4,9 @@ import playbtn from '../assets/playButton.png'
 import pausebtn from '../assets/pauseButton.png'
 import nextbtn from '../assets/next.png'
 import ElectricBorder from './ElectricBorder';
-function SongBox({currentSong,set={},setCurrentSong={},data=[]}){
-    const audioUrl=`http://localhost:5201/song/${set}/${currentSong.fileName}`;
-    const imageUrl=`http://localhost:5201/image/${set}/${currentSong.fileName}`;
-    //  console.log(imageUrl)
+function SongBox({currentSong,setCurrentSong={},data=[]}){
+    const audioUrl=`http://localhost:5201/song/${currentSong.filename}`;
+    const imageUrl=`http://localhost:5201/image/${currentSong.filename}`;
 const [currentTime,setCurrentTime]=useState(0);
 const [Duration,setDuration]=useState(0);
 const audioElement=useRef(null);
