@@ -1,16 +1,30 @@
-# React + Vite
+# Paatufiy — React
+A Lightweight React + Vite Music Player web app that allows the user(Just me) to listen to locally downloaded music.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Features
+- React UI components: `songbox`, `songcolumn`, `ElectricBorder`, `LightRays`.
+- Vite-powered dev server for fast iteration.
+-Node backend server to handle displaying of music thumbnails and handling the music being played
+- PostgreSQL for storing preprocessed music metadata for faster loads
+- Local Storage to continue just where I left
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Components
 
-## React Compiler
+- `songbox` — compact song/item card used across the UI.
+- `songcolumn` — column layout for lists of songs or items.
+- `ElectricBorder` & `LightRays` — decorative / visual components used for effects.
+- `useTitleChange` — small hook to update document title from components.
+## Why
+- Because I can
+- Because I want to
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Images
+![Cant load image](./readmeMedia/Screenshot.png)
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+![Cant load gif](./readmeMedia/screenrecording.gif)
