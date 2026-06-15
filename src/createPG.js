@@ -1,18 +1,24 @@
 import pg from 'pg';
+import dotenv from 'dotenv';
+dotenv.config();
 import * as mm from 'music-metadata';
 import {promises as fsp} from 'fs';
-// import fs from 'fs';
 import path from 'path';
 
 const {Client}=pg;
+const databaseUser=process.env.DATABASE_USER;
+const databaseHost=process.env.DATABASE_HOST;
+const database=process.env.DATABASE_NAME;
+const databasePort=process.env.DATABASE_PORT;
+const databasePassword=process.env.DATABASE_PASSWORD;
+const songsFilePath=process.env.SONGS_DATA_PATH;
 const dbconfig={
-    user:'postgres',
-    host : 'localhost',
-    database : 'PaatufiyDB',
-    password: 'amaliksk',
-    port :5432
+  user:databaseUser,
+  host: databaseHost,
+  database: database,
+  password: databasePassword,
+  port:databasePort
 };
-
 async function storeData(folderpath) {
     const client=new Client(dbconfig);
     try{
@@ -54,4 +60,4 @@ async function storeData(folderpath) {
     
     
 }
-storeData("E:/paatufiy/database")
+storeData(songsFilePath)

@@ -15,17 +15,17 @@ const [playedPercent,setPlayedPercent]=useState(0);
 const [playPauseImg,setplayPauseImg]=useState(pausebtn)
 useTitleChange(currentSong?.songname);
 const onEnd=useCallback(()=>{
-       if(currentSong?.index!==data.length)
-        setCurrentSong(data[currentSong?.index])
+       if(currentSong.index!==data.length)
+        setCurrentSong(data[currentSong.index])
         else
             setCurrentSong(data[0])
-    } , [currentSong,data,setCurrentSong])
+    } , [currentSong.index, data, setCurrentSong])
 const prevSong=useCallback(()=>
-{   if(currentSong?.index!==1)
-    setCurrentSong(data[currentSong?.index-2])
+{   if(currentSong.index!==1)
+    setCurrentSong(data[currentSong.index-2])
     else
         setCurrentSong(data[data.length-1])
-},[currentSong,data,setCurrentSong]);
+},[currentSong.index,data,setCurrentSong]);
 useEffect(()=>{
     const handleKeyDown=(event)=>{
         if(event.code==='Space')

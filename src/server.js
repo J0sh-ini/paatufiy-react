@@ -1,21 +1,34 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from 'express';
 import {promises as fsp} from 'fs';
 import fs from 'fs';
 import path from 'path';
 import pg from 'pg';
 import * as mm from 'music-metadata';
-import cors from 'cors'
+import cors from 'cors';
+const databaseUser=process.env.DATABASE_USER;
+const databaseHost=process.env.DATABASE_HOST;
+const database=process.env.DATABASE_NAME;
+const databasePort=process.env.DATABASE_PORT;
+const databasePassword=process.env.DATABASE_PASSWORD;
+const songsFilePath=process.env.SONGS_DATA_PATH;
+const port=process.env.SERVER_PORT;
+
+
+const {Client} =pg;
 const app = express();
 app.use(cors());
- app.use(express.json());
-const {Client} =pg;
+app.use(express.json());
+
 const dbconfig={
-  user:'postgres',
-  host:'localhost',
-  database:'PaatufiyDB',
-  password:'amaliksk',
-  port:5432
+  user:databaseUser,
+  host: databaseHost,
+  database: database,
+  password: databasePassword,
+  port:databasePort
 };
+
 let allData=[];
 
 async function fetchMetaData()
@@ -23,7 +36,7 @@ async function fetchMetaData()
   const client=new Client(dbconfig);
   try{
     await client.connect();
-    const query='select * from metadata';
+    const query='select * from metadata order by index';
     const res=await client.query(query);
     console.log("Received ",res.rowCount," rows");
     return res.rows;
@@ -35,7 +48,6 @@ async function fetchMetaData()
   }
   return [];
 }
-const port=5201;
 app.get('/allData',async (req,res)=>{
   res.send(allData);
 });
@@ -43,7 +55,7 @@ app.get('/allData',async (req,res)=>{
 
 app.get('/image/:filename',async(req,res)=>{
   const fname = decodeURIComponent(String(req.params.filename));
-  const filepath=path.join('E:','paatufiy','database',fname);
+  const filepath=path.join(songsFilePath,fname);
   if(!fs.existsSync(filepath.normalize('NFC')))
      {
     
@@ -61,7 +73,7 @@ app.get('/image/:filename',async(req,res)=>{
 
 app.get('/song/:filename',async (req,res)=>{
   const fname = decodeURIComponent(String(req.params.filename));
-  const filepath=path.join('E:','paatufiy','database',fname);
+  const filepath=path.join(songsFilePath,fname);
 
   try{
     await fsp.access(filepath);
@@ -89,5 +101,3 @@ app.listen(port, async (error) => {
   console.log(`Node Express server listening on http://localhost:${port}`);
   allData = await fetchMetaData();
 });
-
-
